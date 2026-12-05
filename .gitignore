@@ -1,0 +1,12 @@
+# Local credentials and Supabase CLI state
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+
+# Local tooling and submission archives
+node_modules/
+*.zip
+.DS_Store
+Thumbs.db
