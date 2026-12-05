@@ -1,0 +1,10 @@
+Part 1
+The loans table referenced books before books existed. I moved the books block above loans. The rating constraint also referred to a missing column: the declaration said ratng. I corrected the declaration and kept the original verification block.
+
+The hardest issue was the empty public catalogue. The seed and verification run as the database owner, so all three checks can pass even when a visitor sees no books. The supplied books table had row security enabled but no SELECT policy. I added the policy and explicit read grants. With the anonymous role in local PostgreSQL I could read all eight books. Attempts to read members, loans, and reservations were denied.
+
+Reservations
+A reservation belongs to one member and one book. Members can request an out-on-loan title, even if the library owns multiple copies. The database checks and locks an outstanding loan when accepting a reservation. A partial unique index prevents a second open request from the same member for the same title. On a return, each waiting member gets a timestamped notice in their private reservation record. A notice stays visible and the request stays open until library staff close it. This is an in-app notification, with no email delivery. Signed-in members can read only their own reservations and can insert only the book ID. As in the supplied policies, a member's ID must match their Supabase Auth user ID.
+
+Deployment status
+Both migrations passed locally in PGlite. A local HTTP adapter and the function handler supplied data to the file-opened page for the browser check. The two screenshots show local results. Hosted migrations, function deployment, the public URL and anon key, and live screenshots are pending access to a fresh Supabase project. The HTML's projectUrl and anonKey are intentionally empty until then.
